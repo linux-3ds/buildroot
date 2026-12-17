@@ -14,6 +14,7 @@ jobs:
         sudo apt-get update && sudo apt-get install -y binutils build-essential git flex bison libssl-dev bc libgmp-dev libmpc-dev
     - run: "make nintendo3ds_defconfig"
     - run: "make all"
+    - run: "cp output/images/rootfs.cpio.gz output/images/initramfs.cpio.gz"
     - uses: "marvinpinto/action-automatic-releases@latest"
       with:
         repo_token: "${{ secrets.GITHUB_TOKEN }}"
@@ -21,4 +22,4 @@ jobs:
         prerelease: true
         title: "Development build ${{ env.SHORT_SHA }}"
         files: |
-          output/images/rootfs.cpio.gz
+          output/images/initramfs.cpio.gz
